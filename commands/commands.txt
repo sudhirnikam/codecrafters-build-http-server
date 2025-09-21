@@ -1,0 +1,36 @@
+python app/main.py --directory F:/tmp/data
+
+curl -v http://localhost:4221/files/foo.txt
+
+curl -v http://localhost:4221/files/foo_np.txt
+
+curl.exe -v --data "12345" -H "Content-Type: application/octet-stream" http://localhost:4221/files/file_123
+
+curl.exe -v -H "Accept-Encoding: gzip" http://localhost:4221/echo/abc
+
+curl.exe -v -H "Accept-Encoding: invalid-encoding" http://localhost:4221/echo/abc
+
+------------------------
+
+curl.exe -v -H "Accept-Encoding: invalid-encoding-1, gzip, invalid-encoding-2" http://localhost:4221/echo/abc
+
+curl.exe -v -H "Accept-Encoding: invalid-encoding-1, invalid-encoding-2" http://localhost:4221/echo/pear
+
+curl.exe -v http://localhost:4221/echo/abc
+
+curl.exe -v -H "Accept-Encoding: invalid-encoding-1, gzip, invalid-encoding-2" http://172.29.64.1:4221/echo/abc
+
+curl.exe --http1.1 -v http://localhost:4221/echo/banana --next http://localhost:4221/user-agent -H "User-Agent: blueberry/apple-blueberry"
+
+---------------------------
+
+kill application running at specific port:
+Get PI using below command, last row in the o/p
+netstat -aon | findstr :4221
+
+kill pid
+taskkill /PID 6364 /F
+
+---------------------------
+
+curl.exe --http1.1 -v http://localhost:4221/echo/orange --next http://localhost:4221/ -H "Connection: close"
